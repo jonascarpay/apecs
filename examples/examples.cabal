@@ -32,6 +32,18 @@ executable shmup
   default-language: Haskell2010
   ghc-options:      -Wall
 
+executable rewind
+  main-is:          Rewind.hs
+  build-depends:
+      apecs
+    , apecs-gloss
+    , base         >=4.9 && <5
+    , linear
+    , random
+
+  default-language: Haskell2010
+  ghc-options:      -Wall
+
 executable helloworld
   hs-source-dirs:   .
   main-is:          HelloWorld.hs

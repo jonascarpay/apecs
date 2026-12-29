@@ -21,6 +21,7 @@ import Data.List (delete, nub, sort, (\\))
 import qualified Data.Map.Strict as M
 import qualified Data.Set as Set
 import Data.Vector.Unboxed.Deriving (derivingUnbox)
+import System.Exit (exitFailure)
 import Test.QuickCheck
 import Test.QuickCheck.Monadic
 import Text.Printf (printf)
@@ -29,6 +30,7 @@ import Apecs
 import Apecs.Core
 import Apecs.Experimental.Children
 import Apecs.Experimental.Reactive
+import qualified Apecs.Experimental.SnapshotTest as SnapshotTest
 import Apecs.Experimental.Stores
 import Apecs.TH
 import Apecs.TH.Tags
@@ -492,5 +494,8 @@ prop_children (NonEmpty writes) = assertSys initChildTest $ do
 
 return []
 
-main :: IO Bool
-main = $quickCheckAll
+main :: IO ()
+main = do
+  passed <- $quickCheckAll
+  snapshotPassed <- SnapshotTest.runTests
+  unless (passed && snapshotPassed) exitFailure
