@@ -433,9 +433,11 @@ System would be limiting in other ways, and additional complexity would
 make it harder to integrate apecs with other Systems. Instead, in this
 tutorial we use type synonyms like `Kinetic` to define hierarchies of
 Components and easily delete many at once. If this is an issue for you,
-you could write an `All` type synonym, a tuple containing all
-Components. If you then `destroy ety (Proxy @All)`, you would be sure
-that all Components get deleted.
+`makeWorldDestructible` can generate a type synonym for all Components
+that can be destroyed. It takes the same arguments as `makeWorld`, and
+it has to come after the `Component` instances. For our `World` it would
+define `WorldDestructible`, and `destroy ety (Proxy @WorldDestructible)`
+would then delete all of those Components at once.
 
 `triggerEvery` runs a `System` periodically. Nothing about this is
 apecs-specific, except for the `get global`, which we’ve seen before. If

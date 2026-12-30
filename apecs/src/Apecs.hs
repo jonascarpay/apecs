@@ -55,6 +55,7 @@ module Apecs
   , global
   , makeWorld
   , makeWorldAndComponents
+  , makeWorldDestructible
 
     -- * Re-exports
   , asks
