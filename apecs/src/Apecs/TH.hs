@@ -95,6 +95,23 @@ makeWorldNoEC worldName cTypes = do
     enumerate :: [a] -> [(Int, a)]
     enumerate = zip [0 ..]
 
+{- | Generates a type synonym for all the listed components that can be destroyed.
+
+> makeWorld "World" [''Position, ''Velocity, ''Score]
+> makeWorldDestructible "World" [''Position, ''Velocity, ''Score]
+
+With @Score@ in a 'Global' store, the second line turns into
+
+> type WorldDestructible = (Position, Velocity)
+
+Use it with 'Apecs.System.destroy' to remove an entity together with its components:
+
+> destroy ety (Proxy @WorldDestructible)
+
+The splice must come after the 'Component' instances.
+A component is left out __without a warning__ when its instance is not defined yet.
+Components are also left out when their store is 'Global' or has no 'ExplDestroy' instance for 'IO'.
+-}
 makeWorldDestructible :: String -> [Name] -> Q [Dec]
 makeWorldDestructible worldName cTypes = do
   -- World-wide collections for particular types

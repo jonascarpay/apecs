@@ -32,14 +32,15 @@ get (Entity ety) = do
   s :: Storage c <- getStore
   lift $ explGet s ety
 
--- | Try reading a Component and act only when it does exist.
---
--- An alternative for blind 'get' if you don't have a good guarantee.
---
--- > with ety \(Rarely x) -> do
--- >   set ety (ButThen x, AndAlso "cheers!")
---
--- Use 'whenExists' if you don't need the value.
+{- | Try reading a Component and act only when it does exist.
+
+An alternative for blind 'get' if you don't have a good guarantee.
+
+> with ety \(Rarely x) -> do
+>   set ety (ButThen x, AndAlso "cheers!")
+
+Use 'whenExists' if you don't need the value.
+-}
 {-# INLINE with #-}
 with :: forall w m c. (Get w m c) => Entity -> (c -> SystemT w m ()) -> SystemT w m ()
 with (Entity ety) action = do
@@ -67,12 +68,13 @@ exists (Entity ety) _ = do
   s :: Storage c <- getStore
   lift $ explExists s ety
 
--- Guard an action on existence of a component.
---
--- > whenExists ety (Proxy @Rarely) do
--- >   set ety (AndAlso "works")
---
--- Use 'with' if you need the value.
+{- | Guard an action on existence of a component.
+
+> whenExists ety (Proxy @Rarely) do
+>   set ety (AndAlso "works")
+
+Use 'with' if you need the value.
+-}
 {-# INLINE whenExists #-}
 whenExists :: forall w m c. (Get w m c) => Entity -> Proxy c -> SystemT w m () -> SystemT w m ()
 whenExists (Entity ety) _ action = do
@@ -80,7 +82,13 @@ whenExists (Entity ety) _ action = do
   possible <- lift $ explExists s ety
   when possible action
 
--- | Destroys component @c@ for the given entity.
+{- | Destroys component @c@ for the given entity.
+
+An entity is only an index, and it is gone once all of its components are.
+Use 'Apecs.TH.makeWorldDestructible' to generate a type covering them:
+
+> destroy ety (Proxy @WorldDestructible)
+-}
 {-# INLINE destroy #-}
 destroy :: forall w m c. (Destroy w m c) => Entity -> Proxy c -> SystemT w m ()
 destroy (Entity ety) ~_ = do
