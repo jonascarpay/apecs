@@ -31,6 +31,8 @@ module Apecs
   , ($=)
   , destroy
   , exists
+  , whenExists
+  , with
   , modify
   , ($~)
   , cmap
@@ -41,6 +43,7 @@ module Apecs
   , cfoldM
   , cfoldM_
   , collect
+  , collectM
 
     -- ** Performance
     -- $performance
